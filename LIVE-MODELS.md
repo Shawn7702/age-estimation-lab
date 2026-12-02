@@ -1,0 +1,10 @@
+# Live Age Lab · model and runtime notes
+
+This educational portfolio demo estimates apparent age for one consenting adult at a time. It is not an age-verification or identity system. It does not recognize individuals, infer a displayed gender, store media, or send media to a server. The site loads static files (roughly 17 MB on first use); host access logs are separate from the media processed by your browser. The static site has no server-side inference or metered model API.
+
+- **Face detection:** [OpenCV Zoo YuNet](https://github.com/opencv/opencv_zoo/tree/47534e27c9851bb1128ccc0102f1145e27f23f98/models/face_detection_yunet), dynamic-input May 2026 export, unmodified. SHA-256: `ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0`. [MIT license](LICENSE-YuNet.txt).
+- **Apparent age:** [Intel OpenVINO Model Zoo age-gender-recognition-retail-0013](https://github.com/openvinotoolkit/open_model_zoo/tree/master/models/intel/age-gender-recognition-retail-0013). This repository converts the published 2023.0 FP16 IR to an age-only ONNX graph with FP32 arithmetic. The gender branch is removed, not just hidden. [Conversion and source fingerprints](convert-age.py) · [Apache 2.0 license](LICENSE-OpenVINO.txt). The original model is intended for adults 18–75. A returned estimate is not proof the person belongs to that range; the program does not validate a person's actual age.
+- **Runtime:** [ONNX Runtime Web 1.22.0](https://www.npmjs.com/package/onnxruntime-web/v/1.22.0), single-thread WebAssembly, served from the same site. [MIT license](LICENSE-ONNXRuntime.txt) · [third-party notices](NOTICE-ONNXRuntime.txt).
+- **Video and camera:** frames are sampled no more than about 7 times per second and may run slower on some devices. The displayed result uses a short rolling median for a steadier view. Video decoding support depends on your browser. Camera access needs HTTPS and permission, and requests no microphone.
+
+The separate recorded case study uses MiVOLO v2 and replays measured outputs. Its numbers should not be compared directly to this live demo.

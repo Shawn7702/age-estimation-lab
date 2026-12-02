@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112824">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="live-icon.svg"><title>Live Age Lab · Shawn / Vision Studies</title><link rel="stylesheet" href="live.css">
+</head>
+<body>
+<header><a href="./">◉ Shawn / Vision Studies</a><a href="./">Recorded study ↗</a></header>
+<main>
+<div class="hero"><div><p class="label accent">02 / ON-DEVICE COMPUTER VISION</p><h1>Live age <em>lab.</em></h1></div><p class="lead">How old does the model think you look? Try a photo, a video, or your camera. Your media stays on your device.</p></div>
+<div class="layout">
+<section class="view" aria-label="Input preview">
+<div class="strip"><span id="source">NO INPUT</span><span>LOCAL PREVIEW</span></div>
+<div class="stage"><canvas id="view" width="640" height="416" role="img" aria-label="Current input frame with a face outline when found"></canvas><div id="empty"><span class="reticle" aria-hidden="true">◎</span><strong>Pick an input to begin</strong><span>Start with the synthetic sample if you prefer.</span></div></div>
+<div class="transport" id="transport" hidden><button type="button" id="play">Pause</button><label for="seek">Video position</label><input id="seek" type="range" min="0" max="1" step="0.01" value="0"></div>
+</section>
+<section class="control" aria-label="Age estimate and controls">
+<div class="strip"><span>APPARENT AGE</span><span id="mode">STANDBY</span></div>
+<div class="readout"><strong id="age">—</strong><span>years<br>approx.</span></div>
+<p id="status" role="status">Choose an input. The model loads when you first use it.</p>
+<div class="actions">
+<button type="button" id="photoButton">Choose photo</button><button type="button" id="videoButton">Choose video</button>
+<button type="button" class="primary" id="camera">Start camera</button><button type="button" id="sample">Try sample</button>
+</div>
+<button type="button" id="stop" disabled>Clear input / stop camera</button>
+<input hidden type="file" id="photo" accept="image/*"><input hidden type="file" id="fileVideo" accept="video/*">
+</section></div>
+<section class="notes"><article><h2>Private by design</h2><p>No uploads, accounts, analytics or recording. The browser downloads model files, then calculates on this device. Camera access starts only when you select it and stops when you clear it or leave the tab.</p></article><article><h2>Estimate, not verification</h2><p>Use a consenting adult and show one face at a time. Lighting and angle can shift the result. Not for children, identity, access control, or any decision about a person.</p></article><article><h2>Two different experiments</h2><p>This live lab uses YuNet and OpenVINO’s age-only output. The <a href="./">recorded study</a> uses MiVOLO v2, so the results aren’t interchangeable.</p></article></section>
+</main>
+<video id="media" muted playsinline preload="metadata" aria-hidden="true"></video>
+<script type="module" src="live.js"></script>
+</body></html>

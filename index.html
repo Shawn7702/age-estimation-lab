@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2e9"><title>The Age Estimate · Shawn / Vision Studies</title><link rel="stylesheet" href="studio.css"></head>
+<body><div class="page">
+<header><a class="wordmark" href="#top"><span class="mark" aria-hidden="true">◉</span> Shawn <i>/</i> Vision Studies</a><nav><a href="#method">Method</a><a href="https://github.com/Shawn7702/age-estimation-lab">Source ↗</a></nav></header>
+<main id="top"><div class="heading"><div><p class="kicker">Computer vision field study</p><h1>The age <em>estimate.</em></h1></div><p class="intro">One synthetic portrait. Three image treatments. How far does a model’s reading move when the subject stays the same?</p></div>
+<div class="lab">
+<section class="plate" aria-labelledby="plate-name"><div class="strip"><span id="plate-name">Observed input</span><span id="stepTag">Sample 08 / 15</span></div>
+<div class="photo" id="photo" role="img" aria-label="Synthetic adult portrait at the selected image setting"><div id="box"><b>FACE</b></div></div>
+<div class="strip foot"><span>Synthetic studio portrait</span><span id="frameValue">0.00 EV</span></div></section>
+<section class="panel" aria-label="Interactive experiment"><div class="panelhead"><h2>Signal explorer</h2><a href="measurements.csv" download>CSV ↓</a></div>
+<div class="switch" role="group" aria-label="Image treatment"><button data-mode="exposure" aria-pressed="true">Exposure</button><button data-mode="blur" aria-pressed="false">Blur</button><button data-mode="resolution" aria-pressed="false">Resolution</button></div>
+<div class="readout"><div><span class="micro">Raw estimate</span><div class="number"><span id="raw">—</span><small> yr</small></div></div><div class="range"><span class="micro">Sweep range</span><strong id="spread">—</strong><span>detected samples</span></div></div>
+<div class="charthead"><span class="micro">Model output · years</span><div><i class="key raw"></i>Raw <i class="key med"></i>Median</div></div>
+<svg id="chart" viewBox="0 0 560 158" role="img" aria-label="Raw age estimates and trailing median across the selected treatment"></svg>
+<div class="axis"><span id="startLabel"></span><span id="endLabel"></span></div>
+<div class="scrub"><button id="play" aria-label="Play samples">▶ Play</button><label for="step" class="sr">Select sample</label><input type="range" min="0" max="14" value="7" id="step"><output id="stepText" for="step">08 / 15</output></div>
+<p class="note" id="conditionNote"></p></section></div>
+<section id="method"><div class="section-head"><p class="kicker">Method notes</p><h2>Inside the measurement</h2></div><div class="notes"><article><h3>Detect & crop</h3><p>YuNet finds the face again after each change. The orange corners mark its returned box. A missed detection leaves a gap in the raw signal.</p></article><article><h3>Estimate & smooth</h3><p>MiVOLO v2 reads the face crop with a blank body input. The dashed line is a trailing median of the most recent 15 detections within that sweep.</p></article><article><h3>Read the limits</h3><p>The portrait has no chronological age. These measurements show sensitivity to image quality. Accuracy, demographic fairness and identity verification each require different evidence.</p></article></div></section></main>
+<footer><span>Shawn / Applied computer vision</span><a href="https://github.com/Shawn7702">GitHub profile ↗</a></footer>
+</div><script src="recording.js"></script><script src="lab.js"></script></body></html>

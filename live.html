@@ -2,33 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#112824">
+<meta name="theme-color" content="#f8f7f2">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="live-icon.svg"><title>Live Age Lab · Shawn / Vision Studies</title><link rel="stylesheet" href="live.css">
+<link rel="icon" href="live-icon.svg"><title>Live Age Lab · Shawn / Vision Studies</title><link rel="stylesheet" href="live.css?v=daylight">
 </head>
 <body>
-<header><a href="./">◉ Shawn / Vision Studies</a><a href="./">Recorded study ↗</a></header>
+<header class="mast"><a class="mark" href="./"><span aria-hidden="true">◉</span> Shawn / Vision Studies</a><a class="study" href="./">The study <span aria-hidden="true">↗</span></a></header>
 <main>
-<div class="hero"><div><p class="label accent">02 / ON-DEVICE COMPUTER VISION</p><h1>Live age <em>lab.</em></h1></div><p class="lead">How old does the model think you look? Try a photo, a video, or your camera. Your media stays on your device.</p></div>
+<h1>Live age lab<span aria-hidden="true">.</span></h1>
 <div class="layout">
 <section class="view" aria-label="Input preview">
-<div class="strip"><span id="source">NO INPUT</span><span>LOCAL PREVIEW</span></div>
-<div class="stage"><canvas id="view" width="640" height="416" role="img" aria-label="Current input frame with a face outline when found"></canvas><div id="empty"><span class="reticle" aria-hidden="true">◎</span><strong>Pick an input to begin</strong><span>Start with the synthetic sample if you prefer.</span></div></div>
+<div class="stage">
+  <canvas id="view" width="640" height="416" role="img" aria-label="Current input with a face outline when found"></canvas>
+  <div id="empty"><img src="portrait.jpg" alt="Synthetic sample portrait" width="640" height="640"><span class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <span class="source" id="source" data-active="false">SAMPLE PORTRAIT</span>
+</div>
 <div class="transport" id="transport" hidden><button type="button" id="play">Pause</button><label for="seek">Video position</label><input id="seek" type="range" min="0" max="1" step="0.01" value="0"></div>
 </section>
 <section class="control" aria-label="Age estimate and controls">
-<div class="strip"><span>APPARENT AGE</span><span id="mode">STANDBY</span></div>
-<div class="readout"><strong id="age">—</strong><span>years<br>approx.</span></div>
-<p id="status" role="status">Choose an input. The model loads when you first use it.</p>
-<div class="actions">
-<button type="button" id="photoButton">Choose photo</button><button type="button" id="videoButton">Choose video</button>
-<button type="button" class="primary" id="camera">Start camera</button><button type="button" id="sample">Try sample</button>
+<div class="result">
+  <div class="eyebrow" id="ageLabel">Estimated age</div>
+  <div class="readout"><output id="age" aria-live="off" aria-labelledby="ageLabel">—</output><span id="unit" aria-hidden="true">years</span></div>
+  <div class="feedback" id="feedback" data-state="idle"><span id="spinner" aria-hidden="true" hidden></span><p id="status" role="status" aria-live="polite">Choose a source to start.</p></div>
 </div>
-<button type="button" id="stop" disabled>Clear input / stop camera</button>
+<div class="controlset">
+  <button type="button" class="primary" id="camera"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="cameraLabel">Start camera</span></button>
+  <div class="secondary">
+  <button type="button" id="photoButton"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m4 17 5-5 4 4 3-3 5 5"/><circle cx="15" cy="8" r="1.4"/></svg>Photo</button>
+  <button type="button" id="videoButton"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Video</button>
+  </div>
+  <div class="minor"><button type="button" id="sample">Try sample</button><button type="button" id="stop" hidden>Clear input</button></div>
+</div>
 <input hidden type="file" id="photo" accept="image/*"><input hidden type="file" id="fileVideo" accept="video/*">
 </section></div>
-<section class="notes"><article><h2>Private by design</h2><p>No uploads, accounts, analytics or recording. The browser downloads model files, then calculates on this device. Camera access starts only when you select it and stops when you clear it or leave the tab.</p></article><article><h2>Estimate, not verification</h2><p>Use a consenting adult and show one face at a time. Lighting and angle can shift the result. Not for children, identity, access control, or any decision about a person.</p></article><article><h2>Two different experiments</h2><p>This live lab uses YuNet and OpenVINO’s age-only output. The <a href="./">recorded study</a> uses MiVOLO v2, so the results aren’t interchangeable.</p></article></section>
+<footer><span>Your media stays on this device.</span><details><summary>About this estimate</summary><p>Use one consenting adult. This is an appearance estimate, not age verification. The live model differs from the <a href="./">recorded study</a>. No uploads or recording.</p></details></footer>
 </main>
 <video id="media" muted playsinline preload="metadata" aria-hidden="true"></video>
-<script type="module" src="live.js"></script>
+<script type="module" src="live.js?v=daylight"></script>
 </body></html>
